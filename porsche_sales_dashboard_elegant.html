@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Porsche Sales Intelligence</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+ margin:0;
+ background:#080808;
+ color:#fff;
+ font-family:'Segoe UI',Arial;
+}
+
+header {
+ padding:45px 60px;
+ background:linear-gradient(120deg,#050505,#242424);
+ border-bottom:1px solid #555;
+}
+
+.logo {
+ font-size:14px;
+ letter-spacing:5px;
+ color:#ccc;
+}
+
+h1 {
+ font-weight:300;
+ font-size:42px;
+ margin:10px 0;
+}
+
+.container {
+ padding:40px 60px;
+}
+
+.filters {
+ display:flex;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
+select {
+ min-width:220px;
+ padding:14px;
+ background:#111;
+ color:white;
+ border:1px solid #777;
+ border-radius:4px;
+}
+
+.cards {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:20px;
+ margin-top:35px;
+}
+
+.card,.panel {
+ background:#121212;
+ border:1px solid #2e2e2e;
+ border-radius:12px;
+ padding:25px;
+ box-shadow:0 10px 30px #000;
+}
+
+.card h2 {
+ font-size:32px;
+ font-weight:300;
+}
+
+.grid {
+ margin-top:30px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:25px;
+}
+
+.title {
+ color:#aaa;
+ letter-spacing:2px;
+ font-size:13px;
+}
+
+.insight {
+ line-height:1.8;
+ color:#ddd;
+}
+
+@media(max-width:900px){
+.cards,.grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">PORSCHE BRASIL</div>
+<h1>Sales Intelligence Dashboard</h1>
+<p>Análise premium de comportamento de vendas</p>
+</header>
+
+
+<div class="container">
+
+<div class="filters">
+
+<select id="model"><option value="">Modelo da Porsche</option></select>
+<select id="year"><option value="">Model Year</option></select>
+<select id="city"><option value="">City</option></select>
+<select id="pay"><option value="">Pay method</option></select>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+<div class="title">TOTAL DE VENDAS</div>
+<h2>100</h2>
+</div>
+
+<div class="card">
+<div class="title">MODELO DE MAIOR SAÍDA</div>
+<h2>Cayenne Coupe</h2>
+</div>
+
+<div class="card">
+<div class="title">ANO MAIS VENDIDO</div>
+<h2>2024</h2>
+</div>
+
+<div class="card">
+<div class="title">CIDADE PRINCIPAL</div>
+<h2>Denver</h2>
+</div>
+
+</div>
+
+
+<div class="grid">
+
+<div class="panel"><canvas id="models"></canvas></div>
+<div class="panel"><canvas id="cities"></canvas></div>
+<div class="panel"><canvas id="years"></canvas></div>
+<div class="panel"><canvas id="payments"></canvas></div>
+
+</div>
+
+
+<div class="panel" style="margin-top:30px">
+<div class="title">INSIGHT COMERCIAL</div>
+<p class="insight">
+O dashboard permite identificar quais modelos possuem maior aceitação por cidade,
+quais anos apresentam maior demanda e quais padrões de pagamento predominam.
+Essas informações ajudam decisões de estoque, vendas e estratégia comercial.
+</p>
+</div>
+
+
+</div>
+
+
+<script>
+
+const summary={"total": 100, "models": {"Cayenne Coupe": 4, "Taycan 4S": 4, "Cayenne E-Hybrid": 4, "Panamera": 4, "Macan Electric": 4, "Macan T": 4, "Macan S": 3, "718 Cayman": 3, "Taycan GTS": 3, "911 Dakar": 3, "911 Turbo S": 3, "718 Boxster": 3, "Cayenne Turbo GT": 3, "Macan": 3, "Taycan Turbo": 3, "Macan GTS": 3, "Cayenne": 3, "911 GT3": 3, "Cayenne S": 3, "Panamera 4": 2, "911 Carrera S": 2, "911 Targa 4S": 2, "911 Carrera Cabriolet": 2, "Panamera Turbo S": 2, "Taycan Cross Turismo": 2, "718 Spyder RS": 2, "911 Carrera GTS": 2, "718 Cayman GT4 RS": 2, "Panamera 4 E-Hybrid": 2, "Taycan Turbo S": 2, "911 Carrera": 2, "Taycan": 2, "Panamera 4S": 2, "Panamera Turbo": 2, "911 Targa 4": 2, "911 Turbo": 1, "911 GT3 RS": 1, "Cayenne Turbo": 1, "718 Boxster GTS": 1, "718 Cayman S": 1}, "cities": {"Denver": 2, "Charlotte": 2, "Las Vegas": 2, "chicago": 2, "Tulsa": 2, "Wichita": 2, "new orleans": 2, "tampa": 2, "Mesa": 2, "Oakland": 2, "long beach": 2, "Atlanta": 2, "san jose": 1, "Houston": 1, "atlanta": 1, "dallas": 1, "San Diego": 1, "new york": 1, "Miami": 1, "phoenix": 1, "los angeles": 1, "boston": 1, "Seattle": 1, "austin": 1, "Raleigh": 1, "Salt Lake City": 1, "san antonio": 1, "Philadelphia": 1, "minneapolis": 1, "nashville": 1, "portland": 1, "Orlando": 1, "cleveland": 1, "Detroit": 1, "indianapolis": 1, "Columbus": 1, "Fort Worth": 1, "Jacksonville": 1, "san diego": 1, "Sacramento": 1, "Virginia Beach": 1, "fresno": 1, "Tucson": 1, "Albuquerque": 1, "omaha": 1, "Kansas City": 1, "Milwaukee": 1, "Bakersfield": 1, "Arlington": 1, "colorado springs": 1, "Honolulu": 1, "Anaheim": 1, "Henderson": 1, "Lexington": 1, "Riverside": 1, "Corpus Christi": 1, "St. Louis": 1, "Pittsburgh": 1, "Cincinnati": 1, "Anchorage": 1, "Plano": 1, "Newark": 1, "Greensboro": 1, "Lincoln": 1, "Jersey City": 1, "chandler": 1, "Reno": 1, "Buffalo": 1, "Durham": 1, "Laredo": 1, "Madison": 1, "Lubbock": 1, "Toledo": 1, "Irvine": 1, "Garland": 1, "Irving": 1, "Chesapeake": 1, "Scottsdale": 1, "Norfolk": 1, "Boise": 1, "orlando": 1, "San Jose": 1, "Austin": 1, "seattle": 1, "Boston": 1, "Phoenix": 1, "Dallas": 1, "san francisco": 1}, "years": {"2024": 21, "2022": 14, "2023": 14, "2025": 12, "2021": 9, "twenty twenty four": 5, "2020": 4, "twenty twenty three": 3, "20 24": 2, "twenty twenty two": 2, "2026": 2, "twenty twenty six": 2, "twenty twenty five": 2, "20-24": 1, "two thousand twenty one": 1, "20-23": 1, "20 23": 1, "20-25": 1, "twenty twenty one": 1, "20-21": 1, "20 25": 1}, "payments": {"wire transfer": 5, "wire-transfer": 5, "lease": 4, "bank wire": 4, "Bank Transfer": 4, "ACH payment": 4, "Financing": 4, "CreditCard": 4, "wire": 4, "credit card payment": 4, "Leasing": 4, "cash payment": 4, "finance": 4, "debit card": 4, "Credit Card": 3, "WireTransfer": 3, "Bank wire": 3, "crypto payment": 3, "CASH payment": 3, "Financing Plan": 3, "cash": 3, "Financing plan": 2, "Credit card": 2, "bank-transfer": 2, "CASH": 2, "bank_transfer": 2, "credit": 2, "lease plan": 2, "Crypto": 2, "bank transfer": 2, "Wire Transfer": 2, "crypto": 1}};
+const options={"models": ["718 Boxster", "718 Boxster GTS", "718 Cayman", "718 Cayman GT4 RS", "718 Cayman S", "718 Spyder RS", "911 Carrera", "911 Carrera Cabriolet", "911 Carrera GTS", "911 Carrera S", "911 Dakar", "911 GT3", "911 GT3 RS", "911 Targa 4", "911 Targa 4S", "911 Turbo", "911 Turbo S", "Cayenne", "Cayenne Coupe", "Cayenne E-Hybrid", "Cayenne S", "Cayenne Turbo", "Cayenne Turbo GT", "Macan", "Macan Electric", "Macan GTS", "Macan S", "Macan T", "Panamera", "Panamera 4", "Panamera 4 E-Hybrid", "Panamera 4S", "Panamera Turbo", "Panamera Turbo S", "Taycan", "Taycan 4S", "Taycan Cross Turismo", "Taycan GTS", "Taycan Turbo", "Taycan Turbo S"], "years": ["20 23", "20 24", "20 25", "20-21", "20-23", "20-24", "20-25", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "twenty twenty five", "twenty twenty four", "twenty twenty one", "twenty twenty six", "twenty twenty three", "twenty twenty two", "two thousand twenty one"], "cities": ["Albuquerque", "Anaheim", "Anchorage", "Arlington", "Atlanta", "Austin", "Bakersfield", "Boise", "Boston", "Buffalo", "Charlotte", "Chesapeake", "Cincinnati", "Columbus", "Corpus Christi", "Dallas", "Denver", "Detroit", "Durham", "Fort Worth", "Garland", "Greensboro", "Henderson", "Honolulu", "Houston", "Irvine", "Irving", "Jacksonville", "Jersey City", "Kansas City", "Laredo", "Las Vegas", "Lexington", "Lincoln", "Lubbock", "Madison", "Mesa", "Miami", "Milwaukee", "Newark", "Norfolk", "Oakland", "Orlando", "Philadelphia", "Phoenix", "Pittsburgh", "Plano", "Raleigh", "Reno", "Riverside", "Sacramento", "Salt Lake City", "San Diego", "San Jose", "Scottsdale", "Seattle", "St. Louis", "Toledo", "Tucson", "Tulsa", "Virginia Beach", "Wichita", "atlanta", "austin", "boston", "chandler", "chicago", "cleveland", "colorado springs", "dallas", "fresno", "indianapolis", "long beach", "los angeles", "minneapolis", "nashville", "new orleans", "new york", "omaha", "orlando", "phoenix", "portland", "san antonio", "san diego", "san francisco", "san jose", "seattle", "tampa"], "payments": ["ACH payment", "Bank Transfer", "Bank wire", "CASH", "CASH payment", "Credit Card", "Credit card", "CreditCard", "Crypto", "Financing", "Financing Plan", "Financing plan", "Leasing", "Wire Transfer", "WireTransfer", "bank transfer", "bank wire", "bank-transfer", "bank_transfer", "cash", "cash payment", "credit", "credit card payment", "crypto", "crypto payment", "debit card", "finance", "lease", "lease plan", "wire", "wire transfer", "wire-transfer"]};
+
+function fill(id,list){
+ let s=document.getElementById(id);
+ list.forEach(x=>{
+  let o=document.createElement("option");
+  o.value=x;
+  o.text=x;
+  s.appendChild(o);
+ });
+}
+
+fill("model",options.models);
+fill("year",options.years);
+fill("city",options.cities);
+fill("pay",options.payments);
+
+
+function chart(id,title,obj){
+new Chart(document.getElementById(id),{
+type:"bar",
+data:{
+labels:Object.keys(obj),
+datasets:[{label:title,data:Object.values(obj)}]
+},
+options:{
+plugins:{legend:{display:false}}
+}
+})
+}
+
+chart("models","Modelos",summary.models);
+chart("cities","Cidades",summary.cities);
+chart("years","Anos",summary.years);
+chart("payments","Pagamentos",summary.payments);
+
+</script>
+
+</body>
+</html>
